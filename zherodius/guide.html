@@ -141,19 +141,148 @@ nav ol { columns: 2; column-gap: 32px; }
   <p class="note">Using a part that is not yet tested? Please tell us how it works: email <a href="mailto:support@reynsys.com">support@reynsys.com</a> with the model, your board, and what works or does not.</p>
 
   <h2 id="readings">5. Readings</h2>
-  <p class="note">TO COME.</p>
+  <p>Readings are on <span class="screen">Home</span> → <span class="screen">Sensors</span>. Each sensor shows its name, its main reading, and its other readings below.</p>
+  <ul>
+    <li><span class="screen">Warming up</span>: some sensors give no reading for their first minutes.</li>
+    <li><span class="screen">--</span> and <span class="screen">Not answering</span>: the board cannot read the sensor. Check its wires and its pins in <span class="screen">Peripherals</span>.</li>
+  </ul>
+  <h3>VOC index (SGP40)</h3>
+  <p><span class="screen">VOC index</span> 100 is this room's usual air. Higher means more VOCs: lower is better.</p>
+  <p>When you cook, it jumps to about 320. It settles back towards 100 within minutes.</p>
+  <h3>Soil moisture</h3>
+  <p>The sensor needs two voltages: <span class="screen">Dry (mV)</span> and <span class="screen">In water (mV)</span>. <span class="screen">Dry: in the air. In water: up to its line.</span></p>
+  <ol>
+    <li>Hold the sensor in the air. Press <span class="screen">Use the voltage now</span> under <span class="screen">Dry (mV)</span>.</li>
+    <li>Put it in water up to its line. Press <span class="screen">Use the voltage now</span> under <span class="screen">In water (mV)</span>.</li>
+    <li>Press <span class="screen">Save</span>.</li>
+  </ol>
+  <h3>Energy meter</h3>
+  <ul>
+    <li><span class="screen">Blinks per kWh</span>: <span class="screen">Printed on the meter next to imp/kWh.</span></li>
+    <li><span class="screen">Total so far (kWh)</span>: <span class="screen">Type the meter's reading to match it.</span></li>
+  </ul>
+  <h3>Bluetooth sensors</h3>
+  <p>The board can also read Bluetooth sensors: <span class="screen">BTHome (unencrypted), Xiaomi with pvvx or ATC firmware, Govee, RuuviTag.</span></p>
+  <ol>
+    <li>Settings → <span class="screen">Bluetooth</span>. Switch it on. <span class="screen">Switching restarts the device. Relays stay as they are.</span></li>
+    <li>Press <span class="screen">Search for sensors</span>.</li>
+    <li>Press <span class="screen">Add</span> on the sensor you want.</li>
+  </ol>
+  <p>On <span class="screen">Home</span> it shows <span class="screen">Bluetooth</span> and its battery. <span class="screen">Not heard for 30 minutes</span>: check its battery and the distance to the board.</p>
+  <p><span class="screen">Encrypted by the maker. Can't be read.</span>: switch the encryption off in the maker's app.</p>
 
   <h2 id="switching">6. Buttons, relays and schedules</h2>
-  <p class="note">TO COME.</p>
+  <h3>Relays</h3>
+  <p>Add a relay in <span class="screen">Peripherals</span> (see <a href="#peripherals">Peripherals</a>). Then choose:</p>
+  <ul>
+    <li><span class="screen">Switches on with</span>: <span class="screen">LOW</span> or <span class="screen">HIGH</span>. Not sure? Wire the relay and press <span class="screen">Detect</span>. The board chooses for you.</li>
+    <li><span class="screen">After a power cut</span>: <span class="screen">Stay off</span>, <span class="screen">As it was before</span> or <span class="screen">Switch on</span>.</li>
+    <li><span class="screen">Switch off by itself</span>: <span class="screen">Never</span>, or <span class="screen">After a set time</span> in <span class="screen">Minutes (1 to 1440)</span>.</li>
+  </ul>
+  <p>On <span class="screen">Home</span>, press a relay to switch it on or off. It shows since when, for example <span class="screen">On since 18:00</span>, and its next schedule.</p>
+  <h3>Lights and buzzers</h3>
+  <ul>
+    <li><span class="screen">Lights</span>: a switch, <span class="screen">Brightness</span>, and <span class="screen">Colour</span> for colour LEDs. <span class="screen">Slow on and off</span>: <span class="screen">At once</span> or <span class="screen">Over a time</span>.</li>
+    <li><span class="screen">Buzzers</span>: press <span class="screen">Sound</span>, or <span class="screen">Stop</span>.</li>
+  </ul>
+  <h3>Wired buttons and switches</h3>
+  <p class="note"><span class="screen">Low voltage only, never mains (230 V).</span></p>
+  <ol>
+    <li>Add a <span class="screen">Button or switch</span> in <span class="screen">Peripherals</span>.</li>
+    <li><span class="screen">Kind</span>: <span class="screen">Push button</span>, or <span class="screen">Switch or contact</span> (for example a door contact).</li>
+    <li><span class="screen">Pressed means</span>: <span class="screen">Pin connected to GND</span> or <span class="screen">Pin connected to 3.3 V</span>.</li>
+    <li><span class="screen">Switches</span>: the relay or light it switches.</li>
+    <li>Press <span class="screen">Save</span>.</li>
+  </ol>
+  <p>On <span class="screen">Home</span> it shows <span class="screen">Open</span> or <span class="screen">Closed</span>.</p>
+  <h3>Bluetooth buttons and remotes</h3>
+  <p><span class="screen">BTHome buttons, encryption off: Shelly BLU Button1, BLU RC Button 4, BLU Wall Switch 4.</span></p>
+  <ol>
+    <li>Settings → <span class="screen">Bluetooth</span> → <span class="screen">Add a button or remote</span>.</li>
+    <li><span class="screen">Press the button now.</span> Then press <span class="screen">Add</span>.</li>
+    <li>For <span class="screen">Press</span>, <span class="screen">Double press</span>, <span class="screen">Triple press</span> and <span class="screen">Long press</span>, choose what it does, for example <span class="screen">Kitchen: on / off</span>. Each choice is saved at once.</li>
+  </ol>
+  <p>Add a relay or light first, so there is something to switch.</p>
+  <h3>Schedules</h3>
+  <ol>
+    <li>Settings → <span class="screen">Schedules</span> → <span class="screen">Add schedule</span>.</li>
+    <li><span class="screen">Relay or light</span>: choose one.</li>
+    <li><span class="screen">What it does</span>: <span class="screen">Switch on</span> or <span class="screen">Switch off</span>.</li>
+    <li><span class="screen">Time</span> and <span class="screen">Days</span>. Or press <span class="screen">Every day</span>, <span class="screen">Mon to Fri</span> or <span class="screen">Sat and Sun</span>.</li>
+    <li>Press <span class="screen">Save</span>.</li>
+  </ol>
+  <p>Schedules need the clock. <span class="screen">Clock not set. Schedules can't run.</span>: check the Wi-Fi, then Settings → <span class="screen">Date and time</span> → <span class="screen">Sync now</span>.</p>
 
   <h2 id="connections">7. Connections</h2>
-  <p class="note">TO COME.</p>
+  <p>Zherodius works on its own. It can also join Nexternel, or an MQTT system such as Home Assistant.</p>
+  <h3>Nexternel</h3>
+  <ol>
+    <li>Settings → <span class="screen">Nexternel</span> → <span class="screen">Pair with Nexternel</span>.</li>
+    <li>The <span class="screen">Pairing code</span> appears. <span class="screen">Type this code in Nexternel.</span></li>
+    <li>In Nexternel: <span class="screen">Devices</span> → <span class="screen">Add device</span> → <span class="screen">Zherodius</span>. Type the code. Press <span class="screen">Pair and add</span>. See the <a href="https://www.nexternel.com/guide#devices">Nexternel guide</a>.</li>
+  </ol>
+  <p>The code works for 5 minutes. <span class="screen">Stop pairing</span> ends it sooner.</p>
+  <p>A board can pair with up to 3 Nexternels. <span class="screen">The most is 3. Unpair one to pair another.</span></p>
+  <p>To unpair: press <span class="screen">Unpair</span> and the name, then press again.</p>
+  <h3>MQTT</h3>
+  <ol>
+    <li>Settings → <span class="screen">MQTT</span>. Switch it on.</li>
+    <li><span class="screen">Server</span> and <span class="screen">Port</span> (1883 is filled in). <span class="screen">Encryption (TLS)</span> if your server uses it.</li>
+    <li><span class="screen">User name</span> and <span class="screen">Password</span>, if your server needs them.</li>
+    <li><span class="screen">Topic prefix</span>: the start of every topic for this board.</li>
+    <li><span class="screen">Announce to Home Assistant</span>: Home Assistant finds the board by itself.</li>
+    <li>Press <span class="screen">Save</span>.</li>
+  </ol>
+  <p><span class="screen">Trying to connect…</span> stays when the board cannot reach the server. Check the server and port.</p>
 
   <h2 id="security">8. Security and updates</h2>
-  <p class="note">TO COME.</p>
+  <h3>Device password</h3>
+  <ol>
+    <li>Settings → <span class="screen">Device password</span>.</li>
+    <li>Type the <span class="screen">Current password</span>, the <span class="screen">New password</span> (<span class="screen">8 to 64 characters.</span>) and the <span class="screen">New password again</span>.</li>
+    <li>Press <span class="screen">Change password</span>.</li>
+  </ol>
+  <p><span class="screen">Too many wrong tries.</span>: wait the seconds shown, then try again.</p>
+  <h3>Firmware</h3>
+  <p>The board looks for a new version by itself once a day (<span class="screen">Automatic update check</span>). It never installs by itself.</p>
+  <ol>
+    <li>Settings → <span class="screen">Firmware</span>. <span class="screen">Check for updates</span> looks now.</li>
+    <li><span class="screen">Version … is ready to install.</span>: press <span class="screen">Install update</span>.</li>
+    <li><span class="screen">Installed. Restarting…</span>. Settings are kept.</li>
+  </ol>
+  <p>If the new version does not start properly, the board goes back to the version it had.</p>
+  <p>A board without internet: download the file for its board from <a href="https://github.com/reynsys/Zherodius/releases">github.com/reynsys/Zherodius</a>. Then <span class="screen">Update from a file</span> → <span class="screen">Choose firmware file</span> → <span class="screen">Install update</span>. Only newer Zherodius files for this board are taken.</p>
+  <h3>Backup and restore</h3>
+  <ul>
+    <li><span class="screen">Download backup file</span>: a file with the board's settings. <span class="screen">Passwords and pairings are not included.</span></li>
+    <li><span class="screen">Choose backup file</span> → <span class="screen">Restore from this file</span>. <span class="screen">Replaces the current settings. The device restarts.</span></li>
+  </ul>
+  <p>A backup from a different board brings everything except its peripherals and schedules.</p>
+  <h3>Restart or factory reset</h3>
+  <p>Settings → <span class="screen">Restart or factory reset</span>.</p>
+  <ul>
+    <li><span class="screen">Restart</span>: <span class="screen">Relays stay as they are.</span></li>
+    <li><span class="screen">Factory reset</span>: <span class="screen">Clears every setting. Opens the setup Wi-Fi</span> again. Type the device password to confirm, press <span class="screen">Factory reset</span>.</li>
+  </ul>
+  <p>Forgot the password? <span class="screen">Or hold the BOOT button for 10 seconds.</span> On ESP32 boards it is next to the USB socket. Then set the board up again (see <a href="#setup">The setup page</a>).</p>
 
   <h2 id="log">9. Event log and Health</h2>
-  <p class="note">TO COME.</p>
+  <h3>Event log</h3>
+  <p><span class="screen">Status</span> → <span class="screen">Event log</span>: what happened, newest first, by day.</p>
+  <ul>
+    <li><span class="screen">Show</span>: <span class="screen">All events</span>, <span class="screen">Relays, lights and buzzers only</span>, <span class="screen">Wi-Fi and connections only</span> or <span class="screen">Warnings and problems only</span>.</li>
+    <li>Green: information. Yellow: a warning. Red: a problem.</li>
+    <li><span class="screen">Show older events</span>: more.</li>
+    <li><span class="screen">Download</span>: the whole log as a file. Send it with your email when you ask for help.</li>
+  </ul>
+  <h3>Health</h3>
+  <p><span class="screen">Status</span> → <span class="screen">Health</span>. At the top: <span class="screen">No problems found</span>, or each problem.</p>
+  <ul>
+    <li><span class="screen">Power and restarts</span>: <span class="screen">Last start</span>, <span class="screen">Uptime</span>, <span class="screen">Cause of the last start</span>.</li>
+    <li><span class="screen">Wi-Fi</span>: <span class="screen">Network</span>, <span class="screen">Signal</span>, <span class="screen">Dropped connections</span>, <span class="screen">IP address</span>, and how well messages get through (<span class="screen">Pieces sent again</span>, <span class="screen">Lost on the way</span>, <span class="screen">Time to repair</span>).</li>
+    <li><span class="screen">Connections</span>: <span class="screen">Bluetooth</span>, <span class="screen">Nexternel</span>, <span class="screen">MQTT</span>.</li>
+    <li><span class="screen">Memory</span>: <span class="screen">Working memory</span>, <span class="screen">Fine</span>, <span class="screen">Getting full</span> or <span class="screen">Almost full</span>.</li>
+  </ul>
 
   <h2 id="help">10. Help</h2>
   <p>Email <a href="mailto:support@reynsys.com">support@reynsys.com</a>.</p>
