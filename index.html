@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reynsys — engineering for home and industry</title>
 <meta name="description" content="Reynsys designs and makes components, smart-home products, and equipment for homes and factories. Coming soon.">
+<link rel="canonical" href="https://www.reynsys.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reynsys">
+<meta property="og:title" content="Reynsys: engineering for home and industry">
+<meta property="og:description" content="Makers of Nexternel, the smart home system that runs on your own server, and Zherodius, custom firmware for ESP32 devices.">
+<meta property="og:url" content="https://www.reynsys.com/">
+<meta property="og:image" content="https://www.reynsys.com/images/preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="images/reynsys-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +25,8 @@ a { color: var(--red); } a:hover { color: #8a0f14; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: 24px; }
 .display { font-family: Barlow, sans-serif; }
 header { border-bottom: 1px solid var(--line); }
+header nav { display: flex; gap: 10px; flex-wrap: wrap; }
+footer nav { display: flex; gap: 16px; }
 header .wrap { padding-block: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand img { width: 36px; height: 40px; object-fit: contain; }
@@ -34,7 +44,9 @@ h1 { margin: 0; max-width: 820px; font-weight: 700; font-size: clamp(2.4rem, 6vw
 .lead { margin: 0; max-width: 680px; font-size: 19px; line-height: 1.6; color: var(--soft); }
 main .wrap { padding-block: 72px; display: flex; flex-direction: column; gap: 32px; }
 h2 { margin: 0; font-weight: 600; font-size: 32px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+@media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
 .card { display: flex; flex-direction: column; gap: 14px; padding: 28px; border: 1px solid #e0e1e4; border-radius: 14px; }
 .card.now { border: 2px solid var(--ink); }
 .card h3 { margin: 0; font-weight: 600; font-size: 24px; }
@@ -56,7 +68,10 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
       <img src="images/reynsys-logo.png" alt="Reynsys logo">
       <span class="display">REYNSYS</span>
     </div>
-    <a class="btn btn-line" href="https://www.nexternel.com">Nexternel</a>
+    <nav>
+      <a class="btn btn-line" href="https://www.nexternel.com">Nexternel</a>
+      <a class="btn btn-line" href="https://zherodius.com">Zherodius</a>
+    </nav>
   </div>
 </header>
 
@@ -65,7 +80,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
   <div class="wrap">
     <div class="eyebrow display">Coming soon</div>
     <h1 class="display">Engineering for home and industry.</h1>
-    <p class="lead">Reynsys designs and makes components, smart-home products, and equipment for homes and factories. We are just getting started — and the first product is already here.</p>
+    <p class="lead">Reynsys designs and makes components, smart-home products, and equipment for homes and factories. We are just getting started — and the first two products are already here.</p>
   </div>
 </section>
 
@@ -82,10 +97,24 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
         <p>Home control that runs on your own server: dashboards, lights, climate, energy and every board in the house.</p>
         <a class="btn btn-dark" href="https://www.nexternel.com">Visit nexternel.com</a>
       </article>
+      <article class="card now">
+        <div class="top">
+          <img src="images/zherodius-logo.svg" alt="Zherodius logo">
+          <span class="tag now">Available now</span>
+        </div>
+        <h3 class="display">Zherodius</h3>
+        <p>Custom firmware for ESP32 devices: relays, lights, sensors and displays, set up on the device's own web page. No code, no app, no cloud account.</p>
+        <a class="btn btn-dark" href="https://zherodius.com">Visit zherodius.com</a>
+      </article>
       <article class="card">
         <span class="tag dev">In development</span>
-        <h3 class="display">Smart-home boards and software</h3>
-        <p>Our own boards, and the software that runs them, made to work with Nexternel out of the box.</p>
+        <h3 class="display">Smart-home boards</h3>
+        <p>Our own boards, ready with Zherodius and made to work with Nexternel out of the box.</p>
+      </article>
+      <article class="card">
+        <span class="tag dev">In development</span>
+        <h3 class="display">GPS Tracking System</h3>
+        <p>Hardware and software.</p>
       </article>
       <article class="card">
         <span class="tag later">Planned</span>
@@ -104,6 +133,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
 <footer>
   <div class="wrap">
     <span>© 2026 Reynsys</span>
+    <nav><a href="https://www.nexternel.com">Nexternel</a><a href="https://zherodius.com">Zherodius</a></nav>
     <span>Contact: <a href="mailto:support@reynsys.com">support@reynsys.com</a></span>
   </div>
 </footer>
