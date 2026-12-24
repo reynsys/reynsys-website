@@ -28,6 +28,14 @@ header { border-bottom: 1px solid var(--line); }
 header nav { display: flex; gap: 10px; flex-wrap: wrap; }
 footer nav { display: flex; gap: 16px; }
 header .wrap { padding-block: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+header .menu-btn { display: none; font: inherit; font-size: 15px; font-weight: 500; background: #fff; cursor: pointer; }
+/* Phone: one row (logo + Menu); the links open below it, the same as nexternel.com and zherodius.com. */
+@media (max-width: 600px) {
+  header .wrap { padding-block: 14px; }
+  header .menu-btn { display: inline-flex; }
+  header nav { display: none; width: 100%; flex-direction: column; }
+  header.open nav { display: flex; }
+}
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand img { width: 36px; height: 40px; object-fit: contain; }
 .brand span { font-weight: 700; font-size: 24px; letter-spacing: 4px; }
@@ -68,6 +76,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
       <img src="images/reynsys-logo.png" alt="Reynsys logo">
       <span class="display">REYNSYS</span>
     </div>
+    <button class="btn btn-line menu-btn" type="button" aria-expanded="false" onclick="const h=this.closest('header');h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'))">Menu</button>
     <nav>
       <a class="btn btn-line" href="https://www.nexternel.com">Nexternel</a>
       <a class="btn btn-line" href="https://zherodius.com">Zherodius</a>
